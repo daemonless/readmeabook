@@ -120,7 +120,8 @@ LABEL org.opencontainers.image.title="ReadMeABook" \
       io.daemonless.packages="${PACKAGES}"
 
 # Install runtime dependencies
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     mkdir -p /app && \
     pkg clean -ay && \
