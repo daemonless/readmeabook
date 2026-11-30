@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T13:45:30Z",
+  "generated": "2026-11-30T08:57:33Z",
   "image": "readmeabook",
   "tags": {
     "latest": {
       "app_version": "v1.3.0",
       "arch": "amd64",
-      "generated": "2026-11-25T13:40:02Z",
+      "generated": "2026-11-30T08:51:42Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -266,7 +266,7 @@
               "BSD2CLAUSE"
             ],
             "name": "aom",
-            "version": "3.15.3"
+            "version": "3.15.3_1"
           },
           {
             "licenses": [
@@ -309,7 +309,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.132"
+            "version": "3.134"
           },
           {
             "licenses": [
@@ -331,7 +331,14 @@
               "BSD2CLAUSE"
             ],
             "name": "dav1d",
-            "version": "1.5.4"
+            "version": "1.5.5"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "dsu",
+            "version": "0.1.1"
           },
           {
             "licenses": [
@@ -346,7 +353,7 @@
               "GPLv3+"
             ],
             "name": "ffmpeg",
-            "version": "9.0.2,1"
+            "version": "9.0.2_1,1"
           },
           {
             "licenses": [
@@ -694,7 +701,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libjxl",
-            "version": "0.12.0_1"
+            "version": "0.13.0"
           },
           {
             "licenses": [
@@ -1046,6 +1053,13 @@
           },
           {
             "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "pkg-slim",
+            "version": "0.1.2"
+          },
+          {
+            "licenses": [
               "Libpng"
             ],
             "name": "png",
@@ -1056,14 +1070,14 @@
               "PostgreSQL"
             ],
             "name": "postgresql16-client",
-            "version": "16.15"
+            "version": "16.16"
           },
           {
             "licenses": [
               "PostgreSQL"
             ],
             "name": "postgresql16-server",
-            "version": "16.15"
+            "version": "16.16"
           },
           {
             "licenses": [
@@ -1541,46 +1555,6 @@
             "version": "0.3.31"
           },
           {
-            "name": "@jupyterlite/app",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-consoles",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-edit",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-lab",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-notebooks",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-repl",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/app-tree",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@jupyterlite/pyodide-kernel-extension",
-            "purl": "",
-            "version": "0.5.2"
-          },
-          {
             "name": "@my-scope/package-a",
             "purl": "",
             "version": "0.0.0"
@@ -1979,11 +1953,6 @@
             "name": "@vitest/utils",
             "purl": "",
             "version": "4.1.12"
-          },
-          {
-            "name": "MathJax-grunt-cleaner",
-            "purl": "",
-            "version": "0.1.0"
           },
           {
             "name": "abort-controller",
@@ -3356,16 +3325,6 @@
             "version": "3.3.5"
           },
           {
-            "name": "jupyterlab-jupytext",
-            "purl": "",
-            "version": "1.4.5"
-          },
-          {
-            "name": "jupyterlab_pygments",
-            "purl": "",
-            "version": "0.3.0"
-          },
-          {
             "name": "jwa",
             "purl": "",
             "version": "2.0.1"
@@ -4574,11 +4533,6 @@
         "php": [],
         "python": [
           {
-            "name": "example",
-            "purl": "",
-            "version": "21.12"
-          },
-          {
             "name": "numpy",
             "purl": "",
             "version": "2.4.6"
@@ -4595,15 +4549,15 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 169,
+        "freebsd": 171,
         "go": 0,
         "java": 0,
-        "node": 668,
+        "node": 657,
         "php": 0,
-        "python": 3,
+        "python": 2,
         "ruby": 0,
         "rust": 0,
-        "total": 840
+        "total": 830
       }
     }
   }
