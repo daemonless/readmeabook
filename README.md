@@ -19,12 +19,18 @@ Audiobook request and management platform with AI recommendations.
 | **Source** | [https://github.com/kikootwo/readmeabook](https://github.com/kikootwo/readmeabook) |
 | **Website** | [https://github.com/kikootwo/readmeabook](https://github.com/kikootwo/readmeabook) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **FreeBSD Port**. Built from latest FreeBSD packages. | Most users — recommended. |
+ReadMeABook bundles PostgreSQL, which requires `allow.sysvipc` for shared memory. Create `readmeabook.conf` alongside `appjail-director.yml`:
+
+```
+exec.start: "/bin/sh /etc/rc"
+exec.stop: "/bin/sh /etc/rc.shutdown jail"
+mount.devfs
+persist
+allow.sysvipc
+```
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -149,6 +155,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **ReadMeABook** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install readmeabook
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -207,16 +221,10 @@ Open `http://<server>:3030` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `3030` | TCP | Web UI |
 
-ReadMeABook bundles PostgreSQL, which requires `allow.sysvipc` for shared memory. Create `readmeabook.conf` alongside `appjail-director.yml`:
-
-```
-exec.start: "/bin/sh /etc/rc"
-exec.stop: "/bin/sh /etc/rc.shutdown jail"
-mount.devfs
-persist
-allow.sysvipc
-```
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **FreeBSD Port**. Built from latest FreeBSD packages. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
