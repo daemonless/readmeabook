@@ -4,7 +4,7 @@
 # Source: Containerfile.j2
 # --------------------------------------------------------------------------
 
-ARG BASE_VERSION=15.1
+ARG BASE_VERSION=15
 ARG UPSTREAM_URL="https://api.github.com/repos/kikootwo/readmeabook/releases/latest"
 
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS builder
@@ -29,17 +29,11 @@ RUN ln -sf /usr/bin/clang++ /usr/bin/c++ && \
 # Clone source (resolve latest version from upstream)
 WORKDIR /build
 RUN --mount=type=secret,id=github_token \
-    GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null || echo "") && \
-    if [ -n "${GITHUB_TOKEN}" ]; then \
-      printf 'machine api.github.com login x-access-token password %s\n' "${GITHUB_TOKEN}" > /root/.netrc && \
-      chmod 600 /root/.netrc; \
-    fi && \
-    VERSION=$(fetch -qo - "${UPSTREAM_URL}" | jq -r '.tag_name') && \
+    VERSION=$(daemonless fetch --jq '.tag_name' "${UPSTREAM_URL}") && \
     echo "Resolved VERSION=$VERSION" && \
     git clone --depth 1 --branch ${VERSION} \
       https://github.com/kikootwo/readmeabook.git . && \
-    echo "${VERSION}" > /tmp/app_version && \
-    rm -f /root/.netrc
+    echo "${VERSION}" > /tmp/app_version
 
 # npm 12 blocks install scripts; bcrypt's addon and .prisma/client need them.
 RUN echo 'allow-scripts=bcrypt,@prisma/client,@prisma/engines,prisma,sharp,msgpackr-extract,esbuild,unrs-resolver' >> .npmrc && \
@@ -110,7 +104,7 @@ LABEL org.opencontainers.image.title="ReadMeABook" \
       org.opencontainers.image.licenses="AGPL-3.0" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
-      io.daemonless.category="Media Management" \
+      io.daemonless.category="Media Automation" \
       io.daemonless.port="3030" \
       io.daemonless.volumes="/app/config,/app/cache,/var/lib/postgresql/data,/var/lib/redis,/downloads,/audiobooks" \
       io.daemonless.arch="${FREEBSD_ARCH}" \

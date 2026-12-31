@@ -3,7 +3,7 @@ name: readmeabook
 x-daemonless:
   title: "ReadMeABook"
   icon: ":material-book-music:"
-  category: "Media Management"
+  category: "Media Automation"
   description: "Audiobook request and management platform with AI recommendations."
   upstream_url: "https://github.com/kikootwo/readmeabook"
   web_url: "https://github.com/kikootwo/readmeabook"
